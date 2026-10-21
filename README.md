@@ -38,6 +38,22 @@ Ao colocar a aplicação em produção, o desenvolvedor deve gerar sua própria 
 
 Para criar uma imagem de produção personalizada, edite o `Dockerfile` correspondente removendo extensões desnecessárias e ajustando as configurações conforme as necessidades da aplicação.
 
+### Versões e suporte do PHP
+
+Versões atuais incluídas nas imagens, verificadas em 21/10/2026:
+
+| Imagem | Versão PHP | Base Alpine | Repositório dos pacotes PHP | Suporte oficial do PHP |
+| --- | --- | --- | --- | --- |
+| `php85` | 8.5.11 | 3.24.2 | Alpine 3.24 (estável) | Suportado |
+| `php84` | 8.4.26 | 3.24.2 | Alpine 3.24 (estável) | Suportado |
+| `php83` | 8.3.35 | 3.24.2 | Alpine 3.24 (estável) | Suportado |
+| `php82` | 8.2.34 | 3.24.2 | Alpine `edge/main` e `edge/testing` | Suportado |
+| `php81` | 8.1.34 | 3.24.2 | Alpine 3.19 (estável) | Encerrado em 31/12/2025 |
+
+As versões PHP 8.3 a 8.5 são instaladas dos repositórios estáveis do Alpine 3.24. O PHP 8.2.34 ainda não está disponível no repositório estável do Alpine, então sua imagem usa os repositórios `edge`. O PHP 8.1.34 só está disponível nos repositórios Alpine 3.19 e essa série do PHP não recebe mais correções de segurança. Recomenda-se migrar aplicações PHP 8.1 para uma série com suporte oficial.
+
+As versões da tabela representam os pacotes disponíveis quando foram verificadas; como os pacotes não estão fixados por versão no `apk add`, novas compilações podem receber atualizações publicadas nos repositórios. Consulte também as [versões suportadas oficialmente pelo PHP](https://www.php.net/supported-versions.php) e os [lançamentos do PHP](https://www.php.net/releases/).
+
 ## Contribuição
 
 Sinta-se à vontade para contribuir com melhorias, correções ou novas versões. Abra uma issue ou pull request no repositório.

@@ -1,15 +1,15 @@
 ###############################################################################
 # Imagem PHP-8.4 baseada na imagem base alpine instalando o PHP do zero
 #
-FROM alpine:3.23.2
+FROM alpine:3.24.2
 
 ARG UID=1000
 ARG GID=1000
 ARG USER=suporte
 
 # Essentials
-RUN apk add --repository https://dl-cdn.alpinelinux.org/alpine/edge/community \
-    zip unzip curl git supervisor openssl ca-certificates bash \
+RUN apk add \
+    zip unzip curl git supervisor openssl ca-certificates bash file \
     gcc make autoconf g++ zlib-dev \
     && apk cache clean \
     && sed -i 's/bin\/ash/bin\/bash/g' /etc/passwd
@@ -31,8 +31,6 @@ RUN curl -O https://download.microsoft.com/download/9dcab408-e0d4-4571-a81a-5a09
 
 # Installing PHP
 RUN apk add --no-cache \
-    --repository https://dl-cdn.alpinelinux.org/alpine/edge/main \
-    --repository https://dl-cdn.alpinelinux.org/alpine/edge/community \
     php84 php84-fpm php84-ctype php84-curl php84-dom \
     php84-fileinfo php84-ftp php84-iconv php84-json php84-ldap php84-mbstring \
     php84-mysqlnd php84-openssl php84-pdo php84-pdo_sqlite php84-pear \

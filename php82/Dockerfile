@@ -1,20 +1,24 @@
 ###############################################################################
 # Imagem PHP-8.2 baseada na imagem base alpine instalando o PHP do zero
 #
-FROM alpine:3.19.1
+FROM alpine:3.24.2
 
 ARG UID=1000
 ARG GID=1000
 ARG USER=suporte
 
 # Essentials
-RUN apk add --repository http://dl-cdn.alpinelinux.org/alpine/edge/community \
+RUN apk add \
     zip unzip curl git supervisor openssl ca-certificates bash \
     && apk cache clean \
     && sed -i 's/bin\/ash/bin\/bash/g' /etc/passwd
 
 # Installing PHP
-RUN apk add --no-cache php82-fpm php82-ctype php82-curl php82-dom \
+# PHP 8.2.34 is currently available in Alpine edge/testing, not the stable repository.
+RUN apk add --no-cache \
+    --repository https://dl-cdn.alpinelinux.org/alpine/edge/main \
+    --repository https://dl-cdn.alpinelinux.org/alpine/edge/testing \
+    php82-fpm php82-ctype php82-curl php82-dom \
     php82-fileinfo php82-ftp php82-iconv php82-json php82-ldap php82-mbstring \
     php82-mysqlnd php82-openssl php82-pdo php82-pdo_sqlite php82-pear \
     php82-phar php82-posix php82-session php82-sodium php82-simplexml \

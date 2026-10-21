@@ -1,14 +1,14 @@
 ###############################################################################
 # Imagem PHP-8.3 baseada na imagem base alpine instalando o PHP do zero
 #
-FROM alpine:3.22.2
+FROM alpine:3.24.2
 ARG UID=1000
 ARG GID=1000
 ARG USER=suporte
 
 # Essentials
-RUN apk add --repository https://dl-cdn.alpinelinux.org/alpine/edge/community \
-    zip unzip curl git supervisor openssl ca-certificates bash \
+RUN apk add \
+    zip unzip curl git supervisor openssl ca-certificates bash file \
     gcc make autoconf g++ zlib-dev \
     && apk cache clean \
     && sed -i 's/bin\/ash/bin\/bash/g' /etc/passwd
@@ -38,6 +38,7 @@ RUN apk add --no-cache php83 php83-fpm php83-ctype php83-curl php83-dom \
     php83-pdo_sqlite php83-pdo_pgsql php83-exif php83-pcntl ca-certificates \
     php83-dev unixodbc-dev \
     && apk cache clean \
+    && ln -s /usr/bin/pecl83 /usr/bin/pecl \
     && pecl channel-update pecl.php.net \
     && pecl install sqlsrv \
     && pecl install pdo_sqlsrv \
