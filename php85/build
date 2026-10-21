@@ -7,8 +7,8 @@ IMAGE="${IMAGE:-publiocavalcante/php:8.5}"
 
 docker build --build-arg UID="${DOCKER_UID}" \
   --build-arg GID="${DOCKER_GID}" \
+  --no-cache \
   -t "${IMAGE}" \
-  . \
-#  --no-cache
+  .
 
 docker push $IMAGE
