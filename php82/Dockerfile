@@ -14,7 +14,8 @@ RUN apk add \
     && sed -i 's/bin\/ash/bin\/bash/g' /etc/passwd
 
 # Installing PHP
-# PHP 8.2.34 is currently available in Alpine edge/testing, not the stable repository.
+# PHP 8.2.35 fixes CVE-2026-109618 and CVE-2026-109619, but Alpine edge/testing
+# still provides 8.2.34. Do not build or publish an image without the security fix.
 RUN apk add --no-cache \
     --repository https://dl-cdn.alpinelinux.org/alpine/edge/main \
     --repository https://dl-cdn.alpinelinux.org/alpine/edge/testing \
@@ -34,6 +35,8 @@ RUN apk add --no-cache \
     && addgroup -g "${GID}" -S "${USER}" \
     && adduser -u "${UID}" -D -S -G "${USER}" "${USER}" \
     && mkdir -p /var/www/html && chown "${USER}":"${USER}" /var/www/html
+
+RUN php82 -r 'if (version_compare(PHP_VERSION, "8.2.35", "<")) { fwrite(STDERR, "PHP 8.2.35 or newer is required to include the October 21, 2026 security fixes."); exit(1); }'
 
 COPY php.ini-production /etc/php82/php.ini
 COPY zz-custom.conf /etc/php82/php-fpm.d/

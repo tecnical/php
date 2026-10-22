@@ -44,13 +44,13 @@ Versões atuais incluídas nas imagens, verificadas em 21/10/2026:
 
 | Imagem | Versão PHP | Base Alpine | Repositório dos pacotes PHP | Suporte oficial do PHP |
 | --- | --- | --- | --- | --- |
-| `php85` | 8.5.11 | 3.24.2 | Alpine 3.24 (estável) | Suportado |
-| `php84` | 8.4.26 | 3.24.2 | Alpine 3.24 (estável) | Suportado |
-| `php83` | 8.3.35 | 3.24.2 | Alpine 3.24 (estável) | Suportado |
-| `php82` | 8.2.34 | 3.24.2 | Alpine `edge/main` e `edge/testing` | Suportado |
+| `php85` | 8.5.12 | 3.24.2 | Alpine 3.24 (estável) | Suportado |
+| `php84` | 8.4.27 | 3.24.2 | Alpine 3.24 (estável) | Suportado |
+| `php83` | 8.3.36 | 3.24.2 | Alpine 3.24 (estável) | Suportado |
+| `php82` | 8.2.34 | 3.24.2 | Alpine `edge/main` e `edge/testing` | Aguardando pacote Alpine corrigido |
 | `php81` | 8.1.34 | 3.24.2 | Alpine 3.19 (estável) | Encerrado em 31/12/2025 |
 
-As versões PHP 8.3 a 8.5 são instaladas dos repositórios estáveis do Alpine 3.24. O PHP 8.2.34 ainda não está disponível no repositório estável do Alpine, então sua imagem usa os repositórios `edge`. O PHP 8.1.34 só está disponível nos repositórios Alpine 3.19 e essa série do PHP não recebe mais correções de segurança. Recomenda-se migrar aplicações PHP 8.1 para uma série com suporte oficial.
+As versões PHP 8.3 a 8.5 são instaladas dos repositórios estáveis do Alpine 3.24. Em 21/10/2026, esses repositórios já fornecem PHP 8.3.36, 8.4.27 e 8.5.12, que corrigem as CVEs críticas CVE-2026-109618 e CVE-2026-109619. O pacote PHP 8.2 do Alpine `edge/testing` ainda está na versão 8.2.34, enquanto a versão corrigida 8.2.35 já foi lançada pelo projeto PHP. Por segurança, o build de `php82` falha até o Alpine disponibilizar o pacote corrigido; imagens 8.2 existentes não recebem a correção automaticamente e não devem ser consideradas seguras. O PHP 8.1.34 só está disponível nos repositórios Alpine 3.19 e essa série do PHP não recebe mais correções de segurança. Recomenda-se migrar aplicações PHP 8.1 para uma série com suporte oficial.
 
 As versões da tabela representam os pacotes disponíveis quando foram verificadas; como os pacotes não estão fixados por versão no `apk add`, novas compilações podem receber atualizações publicadas nos repositórios. Consulte também as [versões suportadas oficialmente pelo PHP](https://www.php.net/supported-versions.php) e os [lançamentos do PHP](https://www.php.net/releases/).
 
