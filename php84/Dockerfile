@@ -11,6 +11,7 @@ ARG USER=suporte
 RUN apk add \
     zip unzip curl git supervisor openssl ca-certificates bash file \
     gcc make autoconf g++ zlib-dev \
+    && apk upgrade --no-cache \
     && apk cache clean \
     && sed -i 's/bin\/ash/bin\/bash/g' /etc/passwd
 
