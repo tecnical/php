@@ -40,17 +40,17 @@ Para criar uma imagem de produção personalizada, edite o `Dockerfile` correspo
 
 ### Versões e suporte do PHP
 
-Versões atuais incluídas nas imagens, verificadas em 21/10/2026:
+Versões atuais incluídas nas imagens, verificadas em 29/11/2026:
 
 | Imagem | Versão PHP | Base Alpine | Repositório dos pacotes PHP | Suporte oficial do PHP |
 | --- | --- | --- | --- | --- |
-| `php85` | 8.5.12 | 3.24.2 | Alpine 3.24 (estável) | Suportado |
-| `php84` | 8.4.27 | 3.24.2 | Alpine 3.24 (estável) | Suportado |
-| `php83` | 8.3.36 | 3.24.2 | Alpine 3.24 (estável) | Suportado |
-| `php82` | 8.2.34 | 3.24.2 | Alpine `edge/main` e `edge/testing` | Aguardando pacote Alpine corrigido |
-| `php81` | 8.1.34 | 3.24.2 | Alpine 3.19 (estável) | Encerrado em 31/12/2025 |
+| `php85` | 8.5.13 | 3.24.4 | Alpine 3.24 (estável) | Suportado |
+| `php84` | 8.4.28 | 3.24.4 | Alpine 3.24 (estável) | Suportado |
+| `php83` | 8.3.37 | 3.24.4 | Alpine 3.24 (estável) | Suportado |
+| `php82` | 8.2.36 | 3.24.4 | Alpine `edge/main` e `edge/testing` | Suportado |
+| `php81` | 8.1.34-r0 | 3.24.4 | Alpine 3.19 (estável) | Encerrado em 31/12/2025 |
 
-As versões PHP 8.3 a 8.5 são instaladas dos repositórios estáveis do Alpine 3.24. Em 21/10/2026, esses repositórios já fornecem PHP 8.3.36, 8.4.27 e 8.5.12, que corrigem as CVEs críticas CVE-2026-109618 e CVE-2026-109619. O pacote PHP 8.2 do Alpine `edge/testing` ainda está na versão 8.2.34, enquanto a versão corrigida 8.2.35 já foi lançada pelo projeto PHP. Por segurança, o build de `php82` falha até o Alpine disponibilizar o pacote corrigido; imagens 8.2 existentes não recebem a correção automaticamente e não devem ser consideradas seguras. O PHP 8.1.34 só está disponível nos repositórios Alpine 3.19 e essa série do PHP não recebe mais correções de segurança. Recomenda-se migrar aplicações PHP 8.1 para uma série com suporte oficial.
+As versões PHP 8.3 a 8.5 são instaladas dos repositórios estáveis do Alpine 3.24. Em 29/11/2026, esses repositórios fornecem PHP 8.3.37, 8.4.28 e 8.5.13. O pacote PHP 8.2 corrigido (8.2.36) está disponível no Alpine `edge/testing`, e o build valida essa versão mínima antes de concluir. O PHP 8.1.34-r0 só está disponível no repositório Alpine 3.19 e essa série do PHP não recebe mais correções de segurança. Recomenda-se migrar aplicações PHP 8.1 para uma série com suporte oficial.
 
 As CVEs CVE-2026-115557, CVE-2026-111497, CVE-2026-92392, CVE-2026-92387, CVE-2026-92386, CVE-2026-87866, CVE-2026-86410, CVE-2026-86411, CVE-2026-86409 e CVE-2026-86412 afetam componentes do sistema (Python, Brotli e curl), não o runtime PHP. A CVE-2026-87866 é específica de builds do curl que usam wolfSSL; o Alpine compila o curl com OpenSSL. Em 30/10/2026, o Alpine 3.24 publica versões corrigidas dos demais componentes afetados: python3 3.14.10-r1, brotli 1.2.1-r0 e curl 8.23.0-r0. Os Dockerfiles `php84` e `php85` agora atualizam os pacotes da imagem-base durante o build. As imagens publicadas anteriormente continuam contendo os pacotes antigos até serem reconstruídas e publicadas novamente; as imagens Laravel derivadas também precisam ser reconstruídas.
 

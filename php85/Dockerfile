@@ -1,7 +1,7 @@
 ###############################################################################
 # Imagem PHP-8.5 baseada na imagem base alpine instalando o PHP do zero
 #
-FROM alpine:3.24.2
+FROM alpine:3.24.4
 
 ARG UID=1000
 ARG GID=1000

@@ -1,7 +1,7 @@
 ###############################################################################
 # Imagem PHP-8.1 baseada na imagem base alpine instalando todo o PHP do zero
 #
-FROM alpine:3.24.2
+FROM alpine:3.24.4
 
 ARG UID=1000
 ARG GID=1000
@@ -16,7 +16,7 @@ RUN apk add bash \
     && sed -i 's/bin\/ash/bin\/bash/g' /etc/passwd
 
 # Installing PHP
-# PHP 8.1.34 is only available in Alpine 3.19 repositories.
+# PHP 8.1.34-r0 is only available in Alpine 3.19 repositories.
 RUN apk add --no-cache \
     --repository https://dl-cdn.alpinelinux.org/alpine/v3.19/main \
     --repository https://dl-cdn.alpinelinux.org/alpine/v3.19/community \
