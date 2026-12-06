@@ -1,0 +1,13 @@
+services:
+  vulnerability-scan:
+    build:
+      context: .
+      dockerfile: security/Dockerfile
+    image: php-vulnerability-scanner:local
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      OUTPUT_DIR: /workspace/reports/security/${REPORT_TIMESTAMP:-latest}
+    command: []

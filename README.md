@@ -30,6 +30,62 @@ Cada pasta contém um `Dockerfile` e outros arquivos de configuração necessár
 
 Para aplicações Laravel, você pode integrar essas imagens em um `docker-compose.yml` para orquestrar serviços como banco de dados, web server, etc.
 
+## Scanner de vulnerabilidades
+
+O script [`scripts/scan-vulnerabilities.sh`](scripts/scan-vulnerabilities.sh) usa o [Trivy](https://trivy.dev/) para verificar as imagens PHP 8.4 e 8.5. Ele grava um JSON bruto do Trivy e um relatório Markdown com a versão instalada, a versão corrigida (quando disponível) e sugestões de correção em `reports/security/<data>/`.
+
+O scanner pode ser executado inteiramente com Docker Compose; não é necessário instalar Trivy, `jq` ou Bash na máquina. O serviço usa o socket do Docker somente para acessar as imagens locais e, opcionalmente, construí-las.
+
+```bash
+# Verificar imagens já construídas localmente
+docker compose -f docker-compose.security.yml run --rm --build vulnerability-scan
+
+# Construir as imagens, incluir as variantes Laravel e falhar em HIGH/CRITICAL
+docker compose -f docker-compose.security.yml run --rm --build vulnerability-scan \
+  --build --include-laravel --fail-on-vuln
+```
+
+Para separar execuções, informe um identificador para o diretório do relatório:
+
+```bash
+REPORT_TIMESTAMP=$(date -u +%Y%m%dT%H%M%SZ) \
+  docker compose -f docker-compose.security.yml run --rm --build vulnerability-scan
+```
+
+O `docker-compose.security.yml` monta `/var/run/docker.sock`; portanto, o container tem acesso equivalente ao usuário que controla o daemon Docker local.
+
+Os relatórios gerados são ignorados pelo Git para não armazenar resultados temporários no repositório. Use `--output-dir` para escolher outro local caso queira versionar ou publicar um relatório.
+
+### Testes de vulnerabilidade
+
+O teste padrão verifica as imagens locais `publiocavalcante/php:8.4` e `publiocavalcante/php:8.5` em todas as severidades conhecidas. Para garantir que o teste use uma versão atualizada da imagem-base, execute com `--build`:
+
+```bash
+docker compose -f docker-compose.security.yml run --rm --build vulnerability-scan --build
+```
+
+O resultado de cada imagem contém:
+
+- arquivo JSON original produzido pelo Trivy;
+- relatório Markdown com CVE, severidade, pacote afetado, versão instalada e versão corrigida;
+- sugestões para atualizar o pacote, reconstruir a imagem ou remover componentes desnecessários.
+
+Para testar também as imagens Laravel:
+
+```bash
+docker compose -f docker-compose.security.yml run --rm --build vulnerability-scan \
+  --build --include-laravel
+```
+
+Em pipelines de CI, use `--fail-on-vuln`. O comando retorna código de saída `1` quando encontrar vulnerabilidades HIGH ou CRITICAL, permitindo interromper o pipeline até que elas sejam corrigidas:
+
+```bash
+docker compose -f docker-compose.security.yml run --rm --build vulnerability-scan \
+  --build --fail-on-vuln
+```
+
+Vulnerabilidades sem versão corrigida podem ser incluídas no relatório para acompanhamento. Para omiti-las, acrescente `--ignore-unfixed`. A correção recomendada deve ser aplicada no Dockerfile ou na configuração da imagem e validada executando o teste novamente.
+
 ## Avisos Importantes
 
 **Essas imagens são destinadas exclusivamente ao desenvolvimento.** Elas incluem uma ampla gama de extensões PHP instaladas para facilitar o desenvolvimento e testes, mas muitas dessas extensões podem ser desnecessárias para a maioria das aplicações e podem abrir brechas de segurança se usadas em produção.
